@@ -8,8 +8,5 @@ class Solution:
             if i in seen:
                 ct+=1 
                 seen=set() 
-                seen.add(i) 
-            else:
-                seen.add(i) 
-            
+            seen.add(i)  
         return ct+1
