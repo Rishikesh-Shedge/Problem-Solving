@@ -1,19 +1,13 @@
 class Solution:
-    def groupThePeople(self, groupSizes: list[int]) -> list[list[int]]:
-        n=len(groupSizes) 
+    def groupThePeople(self, nums: list[int]) -> list[list[int]]:
+        n=len(nums) 
         freq={}
-        for key,val in enumerate(groupSizes):
-            if val not in freq:
-                freq[val]=[] 
-            freq[val].append(key)
-        
         ans=[] 
-        for i in freq:
-            temp=[] 
-            for j in freq[i]:
-                temp.append(j)
-                
-                if len(temp)==i:
-                    ans.append(temp)
-                    temp=[]
+        for i in range(n):
+            if nums[i] not in freq:
+                freq[nums[i]]=[] 
+            freq[nums[i]].append(i) 
+            if len(freq[nums[i]])==nums[i]:
+                ans.append(freq[nums[i]]) 
+                freq[nums[i]]=[] 
         return ans
